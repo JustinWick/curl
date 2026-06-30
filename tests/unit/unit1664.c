@@ -372,6 +372,30 @@ static CURLcode test_unit1664(const char *arg)
   }
 
   {
+    static const char *newl_iter[] = {
+      "\r\n",
+      "\n\n",
+      "\r\r",
+      "\ntext",
+      "text\n",
+      NULL
+    };
+    curl_mprintf("curlx_str_newline iterative\n");
+    for(i = 0; newl_iter[i]; i++) {
+      const char *line = newl_iter[i];
+      const char *orgline = line;
+      int rc;
+      curl_mprintf("%u: start\n", i);
+      while(!(rc = curlx_str_newline(&line))) {
+        curl_mprintf("  iter: %d, line %d\n",
+                     rc, (int)(line - orgline));
+      }
+      curl_mprintf("  final: %d, line %d\n",
+                   rc, (int)(line - orgline));
+    }
+  }
+
+  {
     static const char *nums[] = {
       "1",
       "1000",

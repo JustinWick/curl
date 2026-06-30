@@ -40,6 +40,8 @@ void curlx_strcopy(char *dest,      /* destination buffer */
                    const char *src, /* source string */
                    size_t slen)     /* length of source string to copy */
 {
+  DEBUGASSERT(dest);
+  DEBUGASSERT(src);
   DEBUGASSERT(slen < dsize);
   if(slen < dsize) {
     memcpy(dest, src, slen);

@@ -255,7 +255,6 @@ const char *curlx_strerror(int err, char *buf, size_t buflen)
   DWORD old_win_err = GetLastError();
 #endif
   int old_errno = errno;
-  char *p;
 
   if(!buflen)
     return NULL;
@@ -314,12 +313,11 @@ const char *curlx_strerror(int err, char *buf, size_t buflen)
 #endif /* _WIN32 */
 
   /* strip trailing '\r\n' or '\n'. */
-  p = strrchr(buf, '\n');
-  if(p && (p - buf) >= 2)
-    *p = '\0';
-  p = strrchr(buf, '\r');
-  if(p && (p - buf) >= 1)
-    *p = '\0';
+  {
+    size_t len = strlen(buf);
+    while(len && (buf[len - 1] == '\n' || buf[len - 1] == '\r'))
+      buf[--len] = '\0';
+  }
 
   if(errno != old_errno)
     errno = old_errno;
